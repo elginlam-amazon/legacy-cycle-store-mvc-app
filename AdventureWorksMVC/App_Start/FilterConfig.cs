@@ -1,13 +1,5 @@
-﻿using System.Web;
-using System.Web.Mvc;
-
+// Filter configuration has been migrated to Program.cs using builder.Services.AddControllersWithViews().
+// This file is retained for reference only.
 namespace AdventureWorks
 {
-    public class FilterConfig
-    {
-        public static void RegisterGlobalFilters(GlobalFilterCollection filters)
-        {
-            filters.Add(new HandleErrorAttribute());
-        }
-    }
 }

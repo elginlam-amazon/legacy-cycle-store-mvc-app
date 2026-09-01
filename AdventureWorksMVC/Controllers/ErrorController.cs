@@ -1,12 +1,9 @@
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
 namespace AdventureWorks.Controllers
 {
     public class ErrorController : Controller
     {
-        //
-        // GET: /Error/
-
         public ActionResult Default()
         {
             ViewBag.ErrMsg = "An error occurred while processing your request.";
@@ -18,6 +15,5 @@ namespace AdventureWorks.Controllers
             ViewBag.ErrMsg = "An error occurred while processing your request.";
             return View();
         }
-
     }
 }

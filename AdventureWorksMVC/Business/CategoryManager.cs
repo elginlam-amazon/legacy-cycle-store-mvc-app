@@ -1,53 +1,42 @@
 using AdventureWorks.Business;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
+using Microsoft.EntityFrameworkCore;
 
 namespace AdventureWorks.Business
 {
     /// <summary>
-    /// Contains methods with related to shopping cart. 
+    /// Contains methods related to category data access.
     /// </summary>
     public class CategoryManager
     {
         /// <summary>
-        /// Gets the categories.
+        /// Gets all main product categories including their subcategories.
         /// </summary>
-        /// <param name="p">The p.</param>
-        /// <returns></returns>
         public static List<ProductCategory> GetMainCategories()
         {
-           var cats = from cat in Common.DataEntities.ProductCategories
-                       select cat;
-           return cats.ToList();
+            var cats = Common.DataEntities.ProductCategories
+                .Include(c => c.ProductSubcategories)
+                .ToList();
+            return cats;
         }
 
         /// <summary>
-        /// Gets the name of the category by.
+        /// Gets a category by name.
         /// </summary>
-        /// <param name="name">The name.</param>
-        /// <returns></returns>
-        public static ProductCategory GetCategoryByName(string name)
+        public static ProductCategory? GetCategoryByName(string name)
         {
-            var cats = from cat in Common.DataEntities.ProductCategories
-                       where cat.Name == name
-                       select cat;
-            return cats.FirstOrDefault();
+            var cat = Common.DataEntities.ProductCategories
+                .FirstOrDefault(c => c.Name == name);
+            return cat;
         }
 
         /// <summary>
-        /// Gets the name of the category by.
+        /// Gets a product subcategory by name.
         /// </summary>
-        /// <param name="name">The name.</param>
-        /// <returns></returns>
-        public static ProductSubcategory GetProductSubcategoryByName(string name)
+        public static ProductSubcategory? GetProductSubcategoryByName(string name)
         {
-            var cats = from cat in Common.DataEntities.ProductSubcategories
-                       where cat.Name == name
-                       select cat;
-            return cats.FirstOrDefault();
+            var subcat = Common.DataEntities.ProductSubcategories
+                .FirstOrDefault(c => c.Name == name);
+            return subcat;
         }
-
     }
 }
