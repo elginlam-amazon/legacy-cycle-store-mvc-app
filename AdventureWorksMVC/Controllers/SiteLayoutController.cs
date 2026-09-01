@@ -1,17 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-
-
-using AdventureWorks.Models;
 using AdventureWorks.Business;
-using System.Web.UI.HtmlControls;
-using System.IO;
-using System.Web.UI;
-
-
+using AdventureWorks.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace AdventureWorks.Controllers
 {
@@ -19,22 +8,22 @@ namespace AdventureWorks.Controllers
     {
         public ActionResult HeaderLayout()
         {
-            SiteLayoutModel Header = new SiteLayoutModel();           
-            return View(Header);
+            SiteLayoutModel header = new SiteLayoutModel();
+            return View(header);
         }
 
         public ActionResult FooterLayout()
         {
-            SiteLayoutModel Footer = new SiteLayoutModel();
-            Footer.ProductCategories = CategoryManager.GetMainCategories();
-            return View(Footer);
+            SiteLayoutModel footer = new SiteLayoutModel();
+            footer.ProductCategories = CategoryManager.GetMainCategories();
+            return View(footer);
         }
 
         public ActionResult ContentLayout()
         {
-            SiteLayoutModel Header = new SiteLayoutModel();
-            Header.ProductCategories = CategoryManager.GetMainCategories();
-            return View(Header);
+            SiteLayoutModel content = new SiteLayoutModel();
+            content.ProductCategories = CategoryManager.GetMainCategories();
+            return View(content);
         }
     }
 }

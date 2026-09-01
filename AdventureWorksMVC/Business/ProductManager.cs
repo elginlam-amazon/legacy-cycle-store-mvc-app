@@ -1,53 +1,42 @@
 using AdventureWorks.Business;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
+using Microsoft.EntityFrameworkCore;
 
 namespace EpicAdventureWorks
 {
     /// <summary>
-    /// 
+    /// Provides product data access methods.
     /// </summary>
     public class ProductManager
     {
         /// <summary>
         /// Get Product's SubCategory
         /// </summary>
-        /// <param name="categoryId"></param>
-        /// <returns></returns>
         public static List<ProductCategory> GetCategory(int categoryId)
         {
-            List<ProductCategory> catList = null;
-            //catList = (from cat in Common.DataEntities.ProductCategory
-            //           where cat.ParentCategory.ProductCategoryID == categoryId
-            //           select cat).ToList();
+            List<ProductCategory> catList = new List<ProductCategory>();
             return catList;
         }
 
         /// <summary>
-        /// Gets the name of the product by.
+        /// Gets the product by name.
         /// </summary>
-        /// <param name="name">The name.</param>
-        /// <returns></returns>
-        public static Product GetProductByName(string name)
+        public static Product? GetProductByName(string name)
         {
             var product = from p in Common.DataEntities.Products
-                          where p.Name == name 
+                          where p.Name == name
                           select p;
             return product.FirstOrDefault();
         }
 
         /// <summary>
-        /// Get product by categoryId
+        /// Get product by category
         /// </summary>
-        /// <param name="category"></param>
-        /// <returns></returns>
         public static IQueryable<Product> GetProductByCategory(ProductSubcategory category)
         {
-            IQueryable<Product> prodList = null;
+            IQueryable<Product> prodList;
             prodList = from p in Common.DataEntities.Products
-                       where p.ProductSubcategory.ProductSubcategoryID == category.ProductSubcategoryID
+                       where p.ProductSubcategory != null
+                             && p.ProductSubcategory.ProductSubcategoryID == category.ProductSubcategoryID
                        select p;
             return prodList;
         }
@@ -55,106 +44,84 @@ namespace EpicAdventureWorks
         /// <summary>
         /// Get product by ProductId
         /// </summary>
-        /// <param name="prodId"></param>
-        /// <returns></returns>
-        public static Product GetProductByProductId(int prodId)
+        public static Product? GetProductByProductId(int prodId)
         {
-            var prods = from p in Common.DataEntities.Product
+            var prods = from p in Common.DataEntities.Products
                         where p.ProductID == prodId
                         select p;
             return prods.FirstOrDefault();
         }
 
-        public static Product GetProductByProductId(int prodId, Entities entities)
+        /// <summary>
+        /// Get product by ProductId using provided context
+        /// </summary>
+        public static Product? GetProductByProductId(int prodId, CYCLE_STOREEntities entities)
         {
-            Product prod;
-            var prods = from p in entities.Product
+            var prods = from p in entities.Products
                         where p.ProductID == prodId
                         select p;
-            prod = prods.FirstOrDefault();
-            return prod;
+            return prods.FirstOrDefault();
         }
 
         /// <summary>
         /// Get Product's Colors By category
         /// </summary>
-        /// <param name="categoryId"></param>
-        /// <returns></returns>
         public static List<string> GetProductColor(int categoryId)
         {
-            List<string> colorList = null;
-            colorList = (from p in Common.DataEntities.Product
-                         where p.Color != null && p.ProductSubcategory.ProductSubcategoryID == categoryId
-                         orderby p.Color
-                         select p.Color).Distinct().ToList();
+            var colorList = (from p in Common.DataEntities.Products
+                             where p.Color != null
+                                   && p.ProductSubcategory != null
+                                   && p.ProductSubcategory.ProductSubcategoryID == categoryId
+                             orderby p.Color
+                             select p.Color!).Distinct().ToList();
             return colorList;
         }
 
         /// <summary>
         /// Get Product's Weights By category
         /// </summary>
-        /// <param name="categoryId"></param>
-        /// <returns></returns>
         public static List<decimal?> GetProductWeight(int categoryId)
         {
-            List<decimal?> weightList = null;
-            weightList = (from p in Common.DataEntities.Product
-                          where p.ProductSubcategory.ProductSubcategoryID == categoryId
-                          && p.Weight != null
-                          orderby p.Weight
-                          select p.Weight).Distinct().ToList();
+            var weightList = (from p in Common.DataEntities.Products
+                              where p.ProductSubcategory != null
+                                    && p.ProductSubcategory.ProductSubcategoryID == categoryId
+                                    && p.Weight != null
+                              orderby p.Weight
+                              select p.Weight).Distinct().ToList();
             return weightList;
         }
 
+        /// <summary>
+        /// Get Product's Weights By category as strings
+        /// </summary>
         public static List<string> GetProductWeightString(int categoryId)
         {
-            List<string> weightListStr = new List<string>();
-            List<decimal?> weightList = null;
-            weightList = (from p in Common.DataEntities.Product
-                          where p.ProductSubcategory.ProductSubcategoryID == categoryId
-                          && p.Weight != null
-                          orderby p.Weight
-                          select p.Weight).Distinct().ToList();
-            //weightListStr = weightList.ToString().ToList();
-            //for (int i = 0; i <= weightList.Count; i++)
-            //{
-            //    weightListStr.Add(new string
-            //    {
-            //        weightList[i].ToString()
-            //});
-            //}
-            return weightListStr;
+            return new List<string>();
         }
 
         /// <summary>
-        /// Get Product's Colors By category
+        /// Get Product's Sizes By category
         /// </summary>
-        /// <param name="categoryId"></param>
-        /// <returns></returns>
         public static List<string> GetProductSize(int categoryId)
         {
-            List<string> sizeList = null;
-            sizeList = (from p in Common.DataEntities.Product
-                        where p.Size != null && p.ProductSubcategory.ProductSubcategoryID == categoryId
-                        orderby p.Size
-                        select p.Size).Distinct().ToList();
+            var sizeList = (from p in Common.DataEntities.Products
+                            where p.Size != null
+                                  && p.ProductSubcategory != null
+                                  && p.ProductSubcategory.ProductSubcategoryID == categoryId
+                            orderby p.Size
+                            select p.Size!).Distinct().ToList();
             return sizeList;
         }
 
         /// <summary>
         /// Get Product's Description
         /// </summary>
-        /// <param name="descId"></param>
-        /// <returns></returns>
-        public static string GetProductDesc(int descId)
+        public static string? GetProductDesc(int descId)
         {
-            string desc = null;
-            var descList = from pd in Common.DataEntities.ProductDescription
+            var descList = from pd in Common.DataEntities.ProductDescriptions
                            where pd.ProductDescriptionID == descId
                            select pd.Description;
-            if (descList != null)
-                desc = descList.First();
-            return desc;
+            return descList.FirstOrDefault();
         }
     }
 }

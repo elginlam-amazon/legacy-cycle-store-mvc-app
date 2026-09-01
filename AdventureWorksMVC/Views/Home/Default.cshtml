@@ -1,12 +1,13 @@
-﻿<script src="~/js/Default.js"></script>
+@model AdventureWorks.Models.SiteLayoutModel
 @{
     ViewBag.Title = "Legacy Cycles";
     Layout = "~/Views/Shared/_SiteLayout.cshtml";
 }
+<script src="~/js/Default.js"></script>
 
 <div id="homepage" class="">
     @ViewBag.ErrMsg
     <div class="content-mid">
-        @{Html.RenderAction("ContentLayout", "SiteLayout");}
+        @await Html.PartialAsync("~/Views/SiteLayout/ContentLayout.cshtml", Model)
     </div>
 </div>
